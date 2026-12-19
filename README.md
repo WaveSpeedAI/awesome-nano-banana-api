@@ -1,15 +1,15 @@
 # Awesome Nano Banana API 🍌 — Prompts, Variants & One-Call Image Generation
 
-> The most complete open guide to **Google Nano Banana — the viral AI image model (Nano Banana 2.1 · 2 · Pro, text-to-image + edit)** — a community prompt library and a single API to run every variant.
+> Start with **Google Nano Banana 3** or browse earlier versions, example requests and the prompt library below.
 
 <p align="center">
-  <a href="https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><img src="https://img.shields.io/badge/▶_Run_Nano_Banana_2.1-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Nano Banana 2.1"></a>
+  <a href="https://wavespeed.ai/nano-banana-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><img src="https://img.shields.io/badge/▶_Run_Nano_Banana_3-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Nano Banana 3"></a>
   <a href="https://wavespeed.ai/nano-banana-pro-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><img src="https://img.shields.io/badge/Nano_Banana_Pro-Try_Now-7C3AED?style=for-the-badge&labelColor=0B0B0F" alt="Nano Banana Pro"></a>
 </p>
 
 <p align="center">
   <b>🌊 Powered by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api">WaveSpeedAI</a> — serverless Nano Banana API, pay-as-you-go, zero cold starts.</b><br>
-  <a href="https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>→ Get a Nano Banana 2.1 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/nano-banana-pro-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>→ Try Nano Banana Pro</b></a>
+  <a href="https://wavespeed.ai/nano-banana-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>→ Get a Nano Banana 3 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/nano-banana-pro-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>→ Try Nano Banana Pro</b></a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 > **Generate right now**
 > ```bash
 > npm i -g @wavespeed/cli && wavespeed login
-> wavespeed run google/nano-banana-2.1/text-to-image -p "your prompt"
+> wavespeed run google/nano-banana-3/text-to-image -p "your prompt"
 > ```
 > No GPU, no cold start — the same endpoint powers every prompt below.
 
@@ -39,16 +39,16 @@
 
 ## What is Nano Banana?
 
-**Nano Banana** (Google) is the viral AI image model behind the internet's favorite character-consistent edits and figurine renders. WaveSpeedAI serves **Nano Banana 2.1**, Nano Banana 2 (+ lite / fast) and **Nano Banana Pro** (+ ultra / multi) — text-to-image and edit.
+**Google Nano Banana 3** supports text-to-image, edit, upscale, layer-decomposition, text-to-vector. Use `edit` for up to 14 source images. For transparency choose PNG. Use `layer_decomposition` to separate existing artwork into aligned layers, or `text_to_vector` for an editable SVG.
 
 ---
 
 ## Run it via API
 
-One endpoint, submit + poll. Swap the model path for any variant below.
+Submit once. Replace `<prediction_id>` with the returned `data.id` and repeat only the GET request every few seconds. Read `data.outputs` on `completed` or `data.error` on `failed`. For other variants, check the required media inputs on the model page.
 
 ```bash
-curl -s -X POST "https://api.wavespeed.ai/api/v3/google/nano-banana-2.1/text-to-image" \
+curl -s -X POST "https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-image" \
   -H "Authorization: Bearer $WAVESPEED_API_KEY" -H "Content-Type: application/json" \
   -d '{"prompt": "A collectible figurine of a corgi astronaut on a clear acrylic base, studio light", "aspect_ratio": "16:9"}'
 # → {"data": {"id": "<prediction_id>"}}
@@ -58,9 +58,9 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 # → status: completed → outputs: ["<url>"]
 ```
 
-**[→ Get your Nano Banana 2.1 API key](https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)** · pay-as-you-go, live pricing on each model page.
+**[→ Get your Nano Banana 3 API key](https://wavespeed.ai/nano-banana-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)** · pay-as-you-go, live pricing on each model page.
 
-**Python wrapper:** [nano-banana-2.1-api](https://github.com/WaveSpeedAI/nano-banana-2.1-api) — one typed function per Nano Banana 2.1 endpoint, built on the official SDK.
+**Python wrappers:** [Google Nano Banana 3](https://github.com/WaveSpeedAI/nano-banana-3-api) · [Previous version (2.1)](https://github.com/WaveSpeedAI/nano-banana-2.1-api)
 
 ---
 
@@ -68,7 +68,11 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 
 All variants open in-browser with a copy-paste API snippet.
 
-### Nano Banana 2.1 — flagship &nbsp;[▶ API](https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
+### Google Nano Banana 3
+
+[text-to-image](https://wavespeed.ai/models/google/nano-banana-3/text-to-image?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [edit](https://wavespeed.ai/models/google/nano-banana-3/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [upscale](https://wavespeed.ai/models/google/nano-banana-3/upscale?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [layer-decomposition](https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [text-to-vector](https://wavespeed.ai/models/google/nano-banana-3/text-to-vector?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
+
+### Nano Banana 2.1 &nbsp;[▶ API](https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
 [text-to-image](https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [edit](https://wavespeed.ai/models/google/nano-banana-2.1/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
 
 ### Nano Banana 2 &nbsp;[▶ API](https://wavespeed.ai/nano-banana-2-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
@@ -77,7 +81,7 @@ All variants open in-browser with a copy-paste API snippet.
 ### Nano Banana Pro &nbsp;[▶ API](https://wavespeed.ai/nano-banana-pro-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
 [text-to-image](https://wavespeed.ai/models/google/nano-banana-pro/text-to-image?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [edit](https://wavespeed.ai/models/google/nano-banana-pro/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [ultra](https://wavespeed.ai/models/google/nano-banana-pro/text-to-image-ultra?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api) · [edit-multi](https://wavespeed.ai/models/google/nano-banana-pro/edit-multi?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
 
-> Full catalog: **[wavespeed.ai/nano-banana-2-1-api](https://wavespeed.ai/nano-banana-2-1-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)**
+> [Google Nano Banana 3 pricing and playground](https://wavespeed.ai/nano-banana-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api)
 
 ---
 
@@ -313,6 +317,9 @@ Part of the WaveSpeedAI **Awesome Model** series — one guide per frontier mode
 - 🖼️ [awesome-seedream-api](https://github.com/WaveSpeedAI/awesome-seedream-api) — ByteDance Seedream image
 - 🎨 [awesome-gpt-image-api](https://github.com/WaveSpeedAI/awesome-gpt-image-api) — OpenAI GPT Image
 - 🍌 [awesome-nano-banana-api](https://github.com/WaveSpeedAI/awesome-nano-banana-api) — Google Nano Banana image *(this repo)*
+- [awesome-happywan-api](https://github.com/WaveSpeedAI/awesome-happywan-api) — Alibaba HappyWan and Prime video
+- [awesome-muse-image-api](https://github.com/WaveSpeedAI/awesome-muse-image-api) — Meta Muse Image 2 generation and editing
+- [awesome-magi-api](https://github.com/WaveSpeedAI/awesome-magi-api) — Sand AI MAGI-2 video
 
 ---
 
@@ -326,4 +333,4 @@ PRs welcome:
 [CC0-1.0](LICENSE) — text & prompts are free to use. Model outputs follow the model provider's and [WaveSpeed](https://wavespeed.ai)'s terms.
 
 ---
-<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/nano-banana-2-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>Run Nano Banana →</b></a></sub></p>
+<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/nano-banana-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-nano-banana-api"><b>Run Nano Banana →</b></a></sub></p>
